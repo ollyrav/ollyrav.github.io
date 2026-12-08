@@ -1,5 +1,9 @@
 /* ===== home.css : home page only ===== */
-.sec{padding:clamp(48px,6vw,72px) 0 clamp(56px,7.4vw,88px)}   /* a bit more room underneath than on top, because the headings have a little built-in space above them, so the gaps look equal */
+.sec{padding:clamp(52px,6.8vw,72px) 0}   /* the same space above and below every section */
+/* the empty space the font leaves above the capital letters of a section heading is trimmed off, so the space above a heading is exactly the section padding (browsers that can't do this keep a little extra, and the testimonials box is nudged down to match) */
+.sec h2{line-height:1.2;padding-bottom:.175em}   /* tighter lines when a heading wraps; the extra padding underneath keeps the gap to the text below exactly as it was */
+@supports (text-box-trim:trim-start){.sec h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}}
+@supports not (text-box-trim:trim-start){@media (min-width:761px){#people .two>:last-child{margin-top:calc(clamp(22px,2.4vw,28px)*.24)}}}
 #about,#people{border-top:1px solid var(--line)}   /* the thin divider lines between work, about me and what people say */
 /* the header block fades up on load, the same as the other sections; every other section fades up as you scroll to it (see home.js) */
 @keyframes dropIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
@@ -7,95 +11,152 @@
 .rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.hero>.w>*{animation:none}.rv{opacity:1;transform:none;transition:none}}
+:root{--lead-size:clamp(18px,1.85vw,22px);--lead-weight:500;--lead-lh:1.28;--lead-ls:-.015em}   /* ONE text style shared by the intro in the home header and the testimonial cards: size, weight, line spacing and letter spacing */
 .hero{border-bottom:1px solid var(--line);padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px);min-height:calc(100vh - 65px - env(safe-area-inset-top,0px));min-height:calc(100dvh - 65px - env(safe-area-inset-top,0px));display:flex;flex-direction:column}
+@media (min-width:761px){.hero{padding-bottom:calc(clamp(52px,6.8vw,72px) - 7px)}}   /* the space under the email now matches the space between the line and "Featured work" (measured from the letters themselves, not the boxes around them) */
 .hero>.w{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-between}
-.hero h1{margin:0;font-weight:800;font-size:clamp(56px,14vw,200px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+.hero h1{margin:0 0 0 -.055em;font-weight:800;font-size:clamp(56px,14vw,200px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(28px,4vw,48px)}
-.mail{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.mail{display:inline-flex;align-items:center;gap:4px;font-size:14px}
 
 .mail button{all:unset;cursor:pointer;display:inline-flex;color:var(--accent)}.mail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .us{display:inline-block;position:relative;width:3.3em;height:0}   /* the indent on the first line of the intro, filled with a thin pink line */
 .us:before{content:"";position:absolute;left:0;bottom:.06em;width:3em;height:1.5px;background:var(--accent)}
-.hero p{margin:0;width:min(100%,21em);font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
-.sub{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:28em}
+.hero p{margin:0;width:min(100%,21em);font-size:var(--lead-size);font-weight:var(--lead-weight);line-height:var(--lead-lh);letter-spacing:var(--lead-ls)}
+.sec{--hs:6px}   /* the gap between a section heading and the line under it: one setting for every section */
+.sub{margin:var(--hs) 0 0;font-size:14px;color:var(--muted)}
 
 /* project thumbnails */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+/* work carousel: the cards sit in one row that scrolls sideways. Two cards fill the page width (same as the old grid) and the third peeks in from the right edge. The row runs out to both edges of the screen so the peeking card isn't cut off at the page margin. */
+#work{--pad:var(--m)}   /* --pad = the page edge gap */
+.wrail{--g:16px;display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px calc(-1 * var(--pad)) 0;padding:0 0 0 var(--pad);scroll-padding:0 var(--pad);cursor:grab;--w:calc((100% - var(--pad) - var(--g)) / 2)}   /* --w = one card: two cards plus the gap fill the width between the page margins (the row runs out to both screen edges, so a card peeks in on whichever side there is more to see, and nothing is cut off at the page margin) */
+.wrail::-webkit-scrollbar{display:none}
+.wrail.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.wrail .card{flex:0 0 var(--w);min-width:0;scroll-snap-align:start;translate:var(--ov,0px) 0}   /* --ov is how far the cards are pulled past an end while you drag */
+.wrail .card:last-child{scroll-snap-align:end}   /* the last card rests with its right edge on the page margin, so the end of the row always shows two full cards */
+.wrail:after{content:"";flex:0 0 calc(var(--pad) - var(--g))}   /* the page margin after the last card (the 16px gap before it is already there) */
+
 .card{background:var(--box);border-radius:3px;overflow:hidden;text-decoration:none;display:block}
 .slot{overflow:hidden;aspect-ratio:16/10;background:conic-gradient(var(--check) 25%,transparent 0 50%,var(--check) 0 75%,transparent 0) 0 0/28px 28px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
 .slot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1) translate(0,0);transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
 .card:hover .slot img{transform:scale(1.04) translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px))}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 16px;font-size:16px;font-weight:600}
+.cap .tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}   /* several badges sit side by side and wrap if there isn't room */
 .cap span{font-size:10.5px;font-weight:500;color:var(--muted);background:var(--pill);border-radius:4px;padding:3px 8px;white-space:nowrap}
 
 /* about */
-.left{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.left p{margin:0;font-size:14px;line-height:1.55;color:var(--muted);max-width:32em}
+.left{display:flex;flex-direction:column;gap:var(--hs);align-items:flex-start}
+.left p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);max-width:32em}
 .bio{display:flex;flex-direction:column;flex:1;gap:18px;width:100%;max-width:32em}.bio p{max-width:none}
-.pw{width:57%;margin-left:43%;margin-top:auto;aspect-ratio:5/3;overflow:hidden;border-radius:3px}
+.pw{width:57%;margin-left:43%;margin-top:auto;aspect-ratio:5/3}   /* the picture box. The photo itself sits in .pf (which does the clipping and rounded corners), so the "stack" of prints behind it can poke out round the edges */
+.pf{position:absolute;inset:0;overflow:hidden;border-radius:3px;z-index:1}
+.pw:after,.pw .s3{content:"";position:absolute;inset:0;border-radius:2px;z-index:0;pointer-events:none;opacity:.65}   /* two more prints tucked behind the photo, fanned out from near its top left corner: each pivots from a slightly different point (transform-origin) and turns by a different angle. Same film grain as the photo, no drop shadows */
+.pw:after{left:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px,linear-gradient(205deg,#D3D6C8,#A3A793);background-blend-mode:soft-light,normal;transform-origin:3% 1%;transform:translateY(-4px) rotate(1.9deg)}
+.pw .s3{right:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px,linear-gradient(210deg,#D8D3C8,#A69F8D);background-blend-mode:soft-light,normal;transform-origin:7% 60%;transform:translateY(4px) rotate(-3deg)}
+:root[data-theme="dark"] .pw:after{background:linear-gradient(205deg,rgba(250,250,250,.18),rgba(250,250,250,.19))}
+:root[data-theme="dark"] .pw .s3{background:linear-gradient(210deg,rgba(250,250,250,.2),rgba(250,250,250,.18))}
+
 img.photo{display:block;width:100%;height:100%;object-fit:cover;background:none;transform:scale(1) translate(0,0);transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s ease;will-change:transform}
 .pw{position:relative}
 #about .left{align-self:start}
-img.photo.alt{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-img.photo.alt.on{opacity:1}
+img.photo.alt{position:absolute;left:0;top:0;opacity:1;visibility:hidden;z-index:0;pointer-events:none;transition:transform .9s cubic-bezier(.22,1,.36,1)}   /* the extra about pictures: hidden until used. They fade with the animations below, not with a transition, so nothing can be left half-faded from an earlier state */
+img.photo.alt.show{visibility:visible;z-index:2}
+img.photo.alt.fi{animation:picIn .6s ease both}
+img.photo.alt.fo{animation:picOut .6s ease both}
+@keyframes picIn{from{opacity:var(--o,0)}to{opacity:1}}
+@keyframes picOut{from{opacity:var(--o,1)}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){img.photo.alt.fi,img.photo.alt.fo{animation-duration:.01s}}
 .pw:hover img.photo{transform:scale(1.04) translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px))}
 .bio{position:relative}
 .plabel{position:absolute;bottom:0;right:calc(57% + 16px);max-width:calc(43% - 16px);text-align:right;font-size:11px;line-height:1.35;color:var(--muted)}
+.plabel:before{content:"";display:inline-block;width:16px;height:1px;background:var(--accent);vertical-align:baseline;margin-right:4px}   /* the same short pink line as the project page captions, sitting on the baseline of the first line of text */
 .more{margin-top:auto;padding-top:20px;font-size:13.5px;font-weight:500;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
 .more i{font-style:normal;color:var(--accent)}
 
 
 /* roles accordion */
-#roles{padding-top:calc(clamp(22px,2.4vw,28px)*1.55 + 18px)}
+#roles{padding-top:calc(clamp(22px,2.4vw,28px)*1.17 + 6px)}
 .role{border-bottom:1px solid var(--line)}
 .role:last-child{border-bottom:0}   /* no line under the final job role */
 .role:last-child .rh{padding-bottom:0}   /* so the bottom of the list lines up with the bottom of the photo */
 .role:last-child .rpi p{padding-bottom:0}   /* and no extra space after the text, so it still lines up with the photo */
 .role:first-child .rh{padding-top:0}
-.rh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:24px 0}
+.rh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:calc(2px * var(--g,1)) 16px;padding:var(--rp) 0}
+#roles{--rp:20px;--gap:18px}   /* --gap = the space between a row's title line and its opened description (same as the gap between paragraphs in the bio) */   /* the normal space above and below each job row (home.js reads this too) */
 .rh:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.rh b{font-size:14px;font-weight:600}
-.rh em{font-style:normal;font-size:14px;color:var(--muted)}
-.rh em .sep{display:inline-block;margin:0 .85em}
-.rh time{grid-column:2;grid-row:1;font-size:14px;color:var(--muted);text-align:right}
-.rh:after{content:"";grid-column:2;grid-row:2;justify-self:end;width:12px;height:12px;margin:3px 2px 0 0;background:linear-gradient(var(--accent),var(--accent)) center/12px 1.5px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.5px 12px no-repeat;transition:background-size .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.rh b{grid-column:1;grid-row:1;font-size:calc(14px * var(--s,1));font-weight:600}
+.rp{cursor:pointer}
+.rh em{grid-column:1;grid-row:2}   /* the company / place / years line always sits directly under the job title */
+.rh em{font-style:normal;font-size:calc(14px * var(--s,1));color:var(--muted)}
+.rh em .sep{display:inline-block;flex:none;width:2px;height:2px;min-width:2px;min-height:2px;aspect-ratio:1/1;border-radius:50%;background:currentColor;vertical-align:middle;margin:0 .85em}   /* a small round dot between the company, place and years */
+.rh time{grid-column:2;grid-row:1;font-size:calc(14px * var(--s,1));color:var(--muted);text-align:right}
+.rh:after{content:"";grid-column:2;grid-row:1;justify-self:end;align-self:start;width:12px;height:12px;margin:0 calc(2px * var(--s,1)) -12px 0;translate:0 calc(5px * var(--s,1));scale:var(--s,1);transform-origin:center;background:linear-gradient(var(--accent),var(--accent)) center/12px 1.5px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.5px 12px no-repeat;transition:background-size .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
 .role.is-open .rh:after{background-size:12px 1.5px,1.5px 0;transform:rotate(180deg)}
-/* the text of the other rows shrinks slightly while a row is open (set by home.js) */
-.rh b,.rh em{scale:var(--s,1);transform-origin:left center}
-.rh time{scale:var(--s,1);transform-origin:right center}
-.rh:after{scale:var(--s,1)}
+/* the other rows shrink while a row is open (home.js sets --s for each row: 1 = normal size). The text size, the space between the two lines and the row's own spacing all follow it, and the row fades to 30% as soon as it starts shrinking */
+.rh b,.rh em{opacity:calc(1 - .7 * min(1, (1 - var(--s,1)) * 14))}
+.rh b,.rh em,.rh time{line-height:calc(1.55 * var(--g,1) / var(--s,1))}   /* the space between the two lines shrinks in step with the row's height (--g), not just with the text size (--s) */
 .rp{height:0;overflow:hidden;visibility:hidden}   /* the height of each panel, and the spacing of every row, is animated together by home.js so the list stays one fixed height */
 .rpi{min-height:0}
-.rpi p{margin:0;padding-bottom:24px;font-size:14px;color:var(--muted);max-width:88%;opacity:0;transition:opacity .2s ease-in}
+.rpi p{margin:0;padding-bottom:var(--rp);font-size:14px;color:var(--muted);max-width:calc(100% - 40px);   /* 14px for the plus / minus icon + a 26px gap between it and the longest line of text */opacity:0;transition:opacity .2s ease-in}
 .role.is-open .rpi p{opacity:1;transition:opacity .3s ease-out .08s}
 
 /* testimonials */
 /* the active card sits in line with the column; the cards either side peek out and fade away (--x is how far the previous card peeks out on the left) */
-#people{--pad:clamp(20px,4.5vw,56px)}   /* --pad = the page edge gap */
+#people{--pad:var(--m)}   /* --pad = the page edge gap */
 /* the testimonials box: --cw is the card width, --x is the space either side of the centre card, so the centre card sits in the middle of the box */
 #people .two>:last-child{container-type:inline-size;--cw:min(370px,72cqw);--x:calc((100cqw - var(--cw)) / 2)}
-.rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--x);scrollbar-width:none;margin-right:calc(-1 * clamp(20px,4.5vw,56px));padding-left:var(--x);-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.2) calc(var(--x) * .35),rgba(0,0,0,.55) calc(var(--x) * .7),#000 var(--x),#000 calc(var(--x) + var(--cw)),rgba(0,0,0,.55) calc(var(--x) * 1.3 + var(--cw)),rgba(0,0,0,.2) calc(var(--x) * 1.65 + var(--cw)),transparent calc(var(--x) * 2 + var(--cw)));mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.2) calc(var(--x) * .35),rgba(0,0,0,.55) calc(var(--x) * .7),#000 var(--x),#000 calc(var(--x) + var(--cw)),rgba(0,0,0,.55) calc(var(--x) * 1.3 + var(--cw)),rgba(0,0,0,.2) calc(var(--x) * 1.65 + var(--cw)),transparent calc(var(--x) * 2 + var(--cw)))}
+.rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--x);scrollbar-width:none;margin-right:calc(-1 * var(--m));padding-left:var(--x);-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.2) calc(var(--x) * .35),rgba(0,0,0,.55) calc(var(--x) * .7),#000 var(--x),#000 calc(var(--x) + var(--cw)),rgba(0,0,0,.55) calc(var(--x) * 1.3 + var(--cw)),rgba(0,0,0,.2) calc(var(--x) * 1.65 + var(--cw)),transparent calc(var(--x) * 2 + var(--cw)));mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.2) calc(var(--x) * .35),rgba(0,0,0,.55) calc(var(--x) * .7),#000 var(--x),#000 calc(var(--x) + var(--cw)),rgba(0,0,0,.55) calc(var(--x) * 1.3 + var(--cw)),rgba(0,0,0,.2) calc(var(--x) * 1.65 + var(--cw)),transparent calc(var(--x) * 2 + var(--cw)))}
 .rail:after{content:"";flex:0 0 max(0px,calc(100cqw + var(--pad) - var(--x) - var(--cw) - 12px))}   /* a little spare room at the end so the last card can line up too */
 .rail::-webkit-scrollbar{display:none}
 .rail{cursor:grab}.rail.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
-.quote{flex:0 0 var(--cw);scroll-snap-align:start;background:var(--box);border-radius:3px;--p:clamp(28px,3vw,38px);--pb:calc(var(--p) - 8px);padding:var(--p) var(--p) var(--pb);position:relative;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;margin:0}
-.quote q{quotes:none;text-indent:1.8em;font-size:clamp(18px,1.85vw,22px);font-weight:500;line-height:1.28;letter-spacing:-.015em}
+.quote{flex:0 0 var(--cw);scroll-snap-align:start;background:var(--box);border-radius:3px;--p:clamp(28px,3vw,38px);--pb:calc(var(--p) - 8px);padding:var(--p) var(--p) var(--pb) calc(var(--p) + 4px);position:relative;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;margin:0}
+.quote q{quotes:none;text-indent:1.55em;font-size:var(--lead-size);font-weight:var(--lead-weight);line-height:var(--lead-lh);letter-spacing:-.015em;letter-spacing:var(--lead-ls)}
 /* big pale quote marks in the corners of the card: an opening one top left (the first line of text is indented to make room) and a closing one bottom right */
-.quote q:before,.quote q:after{position:absolute;font-size:3.1em;line-height:1;font-weight:800;color:#DDDDDD;text-indent:0}
+.quote q:before,.quote q:after{position:absolute;font-size:3.1em;line-height:1;font-weight:800;color:#DDDDDD;opacity:.8;text-indent:0}   /* the quote marks are at 80% of their colour, so they sit a touch fainter on the card */
 :root[data-theme="dark"] .quote q:before,:root[data-theme="dark"] .quote q:after{color:rgba(250,250,250,.2)}
-.quote q:before{font-size:2.7em;top:calc(var(--p) + 3px - .152em);left:calc(var(--p) - .11em)}
+.quote q:before{font-size:2.7em;top:calc(var(--p) + 3px - .152em);left:calc(var(--p) + 4px - .11em)}
 .quote q:after{font-size:3.3em;bottom:calc(var(--pb) + 4.5px - .57em);right:calc(var(--p) - .09em)}
 .quote q:before{content:"“"}.quote q:after{content:"”"}
 .quote b{font-weight:800}
 .who{font-size:14px;font-weight:600;line-height:1.35}   /* same type styling as the job roles list */
 .who span{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
 .dots{display:flex;justify-content:center;margin:16px 0 0 var(--x);width:var(--cw)}   /* sits centred under the middle card */
-.dots div{display:inline-flex;gap:5px;background:var(--accent);border-radius:999px;padding:5px 9px}
-.dots button{all:unset;cursor:pointer;width:6px;height:6px;border-radius:50%;background:#FAFAFA;opacity:.5}
-.dots button[aria-current="true"]{opacity:1}
-.dots button:focus-visible{outline:2px solid #FAFAFA;outline-offset:2px}
+.dots div{display:inline-flex;gap:8px;padding:4px 0}   /* no pill behind the dots any more, just the dots */
+.dots button{all:unset;cursor:pointer;box-sizing:border-box;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.25;transition:transform .5s cubic-bezier(.34,1.9,.5,1),opacity .3s ease}   /* resting dots: solid pink at 25% */
+.dots button[aria-current="true"]{opacity:1;transform:scale(1.125)}   /* the current one: solid, a little larger; it grows and shrinks with a bouncy spring (the curve overshoots) */
+.dots button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-@media (max-width:760px){.grid,.two{grid-template-columns:1fr}#roles{padding-top:0}.hero-row{flex-direction:column;align-items:flex-start}.left{gap:16px}.more{margin-top:0}.pw{width:67%;margin-left:33%} .plabel{right:calc(67% + 16px);max-width:calc(33% - 16px)}}
+@media (max-width:760px){.grid,.two{grid-template-columns:1fr}#roles{padding-top:0;--rp:12px;--gap:10px}.rpi p{max-width:none}#about .two{row-gap:24px}.sec:not(.hero){padding:32px 0 37px}.left p,.rpi p,.sub{line-height:calc(1.55em - 2px)}.hero{padding:80px 0 42px;min-height:calc(100vh - 53px - env(safe-area-inset-top,0px));min-height:calc(100dvh - 53px - env(safe-area-inset-top,0px))}.hero-row .mail{order:2}   /* the headings have a little built-in space above them, so the bottom gets 6px more to look equal to the top */.end{padding-top:32px}.grid{margin-top:24px}.wrail{margin-top:24px;--g:12px;--w:calc(100% - var(--pad) - 24px)}.hero-row{flex-direction:column;align-items:flex-start}.sec{--hs:4px}.bio{gap:10px}   /* on phones the gap under a section heading (above the subheading) is 4px, the same as on the project pages */.sec h2{line-height:1.2}#people .two{row-gap:24px}.more{margin-top:0}.pw{width:67%;margin-left:0;margin-top:14px} .plabel{right:auto;left:calc(67% + 16px);text-align:left;max-width:calc(33% - 16px)}}   /* small screens: picture on the left, caption to its right, the picture has an equal 24px of space above it and below it */
+@media (max-width:760px){.hero{padding-bottom:24px}#work{padding-bottom:32px}#about,#people{padding-bottom:27px}}   /* PHONES: the space above and below every section now looks the same (32px from the line to the first letters, and from the last letters to the next line). The numbers differ from 32 because some sections end with a small gap of their own, like the label under the last project card. */
 /* on bigger screens the testimonials box starts at column 3 of a 5 column grid and runs 3 columns wide (to the edge of the screen); the heading sits in columns 1-2 */
-@media (min-width:761px){#people .two{grid-template-columns:repeat(5,minmax(0,1fr))}#people .two>:first-child{grid-column:1/3}#people .two>:last-child{grid-column:3/-1}}
+@media (min-width:761px){#about .two,#people .two{grid-template-columns:repeat(5,minmax(0,1fr))}#about .two>:first-child,#people .two>:first-child{grid-column:1/3}#about .two>:last-child,#people .two>:last-child{grid-column:3/-1}}   /* the job list and the testimonials share the same 2 + 3 column layout */
 @media (prefers-reduced-motion:reduce){.card:hover .slot img,.pw:hover img.photo{transform:none}}
+
+/* small screens: the testimonial cards get less space between their edge and the text (20px instead of 28px); the pale quote marks in the corners follow along */
+@media (max-width:760px){.quote{--p:20px}.quote .who{padding-right:44px}}   /* the name and job title stop short of the closing quote mark in the bottom right corner, so a long title wraps before it instead of running into it */
+
+/* small screens: the project title takes the full width of the card and the badges sit in a row underneath it */
+@media (max-width:760px){.cap{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding-top:10px}.cap .tags{justify-content:flex-start}}
+.cap.stack{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding-top:10px}.cap.stack .tags{justify-content:flex-start}   /* the same stacked layout as small screens, used at any screen width when any card's title has to run onto two lines (the page works that out in home.js, and flips every card together): the labels move to a line underneath the title */
+
+/* small screens: no sideways carousel, the projects simply stack in one column down the page */
+@media (max-width:760px){.wrail{flex-direction:column;gap:16px;overflow:visible;scroll-snap-type:none;margin:24px 0 0;padding:0;cursor:auto}.wrail:after{display:none}.wrail .card{flex:none;width:100%}}
+/* small screens only: a pink down arrow under the big name; tapping it scrolls smoothly to the top of the work section */
+.down{display:none}
+@media (max-width:760px){.down{display:flex;justify-content:center;color:var(--accent);margin-top:28px;padding:6px 0;-webkit-tap-highlight-color:transparent}}
+/* large screens: a small scroll bar under the work carousel, styled like the light/dark switch in the nav bar: a slim outlined pill with a round pink knob inside, exactly like the switch's. The knob slides from one end to the other in step with the cards. It is right-aligned with the page margin under the carousel, 110px wide, with a 14px knob. */
+.wbar{--w:.66;--p:0;--k:12px;--sp:clamp(52px,6.8vw,72px);--h:calc(var(--k) + 6px);position:relative;box-sizing:content-box;width:calc((100% - 160px) / 12 - 2px);height:calc(var(--k) + 4px);margin:calc((var(--sp) - var(--h)) * .45) 0 calc(-1 * ((var(--sp) - var(--h)) * .45 + var(--h))) auto;border:1px solid var(--line);border-radius:999px}   /* WIDTH: half a column of the 6-column grid (the page width minus the five 28px gutters, divided by 12; the 2px takes off its border), lined up with the right-hand page margin. */   /* the scroll bar takes up no room: it sits inside the section's bottom padding (--sp, the same size as that padding), a little closer to the cards than to the line (its gap above is 90% of half the free space), whatever the screen width. --h is the bar's full height (thumb + its 2px gaps + 2px border) */
+.wbar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.wbar.drag{cursor:grabbing}.wbar:after{content:"";position:absolute;inset:-10px}   /* the :after is an invisible, larger area around the bar so it is easy to grab */
+.wbar i{position:absolute;top:2px;width:var(--k);height:var(--k);border-radius:50%;background:var(--accent);left:calc(2px + (100% - 4px - var(--k)) * var(--p))}
+@media (max-width:760px){.wbar{display:none}}
+@media (min-width:761px){#about .two,#people .two{column-gap:32px}#about .two>:first-child{padding-right:32px}#about .bio{max-width:none}}   /* the space between the two columns in About and Testimonials is the 32px gutter of the 5-column grid (About has another 32px of padding on the right of its left column, so the visible space between its text and the job list is 64px in total) (text = 2 columns, picture / carousel = 3). The About text and picture also fill their whole column (no width limit), so they sit right up to that gap */
+
+@media (min-width:761px){.hero-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:32px;align-items:end}.hero-row .mail{grid-column:1 / 5;justify-self:start}.hero-row p{grid-column:5 / -1;width:auto}}   /* HEADER GRID: the same 6 columns (32px gutter) as the project headers. The email sits at the left and the intro text fills the last 2 columns */
+
+/* RETRO FILM LOOK on the About photos: a fine grain layer, then a layer of small, scattered scratches, dust specks and a soft darkening towards the corners. Both sit on top of the picture (and stay still while the picture zooms), and let clicks through */
+.pf:before,.pf:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3}
+.pf:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/240px 240px;mix-blend-mode:overlay;opacity:.27}
+.pf:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180' preserveAspectRatio='none'%3E%3Cg stroke='white' fill='none'%3E%3Cpath d='M41 31 L42 38' stroke-opacity='0.46' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M93 112 L96 119' stroke-opacity='0.42' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M142 21 L143 26' stroke-opacity='0.40' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M188 141 L190 146' stroke-opacity='0.44' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M227 75 L228 82' stroke-opacity='0.40' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M264 37 L266 41' stroke-opacity='0.44' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M71 151 q4 -2 8 0' stroke-opacity='0.40' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M204 23 q3 2 6 1' stroke-opacity='0.40' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M121 81 L124 83' stroke-opacity='0.38' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M19 121 L20 126' stroke-opacity='0.42' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M247 128 L249 132' stroke-opacity='0.40' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M160 62 L161 66' stroke-opacity='0.38' stroke-width='.75' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='88' cy='34' r='.6' fill-opacity='.4'/%3E%3Ccircle cx='171' cy='121' r='.5' fill-opacity='.35'/%3E%3Ccircle cx='236' cy='62' r='.7' fill-opacity='.3'/%3E%3Ccircle cx='24' cy='99' r='.45' fill-opacity='.35'/%3E%3Ccircle cx='140' cy='160' r='.55' fill-opacity='.3'/%3E%3Ccircle cx='276' cy='148' r='.5' fill-opacity='.3'/%3E%3C/g%3E%3C/svg%3E")") 0 0/100% 100% no-repeat,radial-gradient(ellipse at center,transparent 58%,rgba(20,12,4,.12) 100%)}
+
+:root[data-theme="dark"] .pf:before{opacity:.17}   /* on dark backgrounds the film grain looks stronger, so it is turned down on the main photo, and left off the prints behind it */

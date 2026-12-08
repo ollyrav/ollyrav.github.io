@@ -1,54 +1,111 @@
 /* ===== project.css : project pages only (everything is scoped under .project) ===== */
-.project .sec{border-bottom:1px solid var(--line);padding:clamp(44px,6vw,72px) 0}
-.back{display:inline-flex;gap:8px;font-size:13.5px;font-weight:500;text-decoration:none}
-.back i,.btn i{font-style:normal;color:var(--accent)}
+.project .sec{border-top:1px solid var(--line);padding:clamp(52px,6.8vw,72px) 0}   /* the same space above and below, matching the home page */
+.project .sec.ov{border-top:0}
+.back{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.back i{font-style:normal;color:var(--accent)}
 
-.head{padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,56px)}
-.pill{display:inline-block;font-size:11px;font-weight:500;color:var(--muted);background:var(--pill);border-radius:4px;padding:3px 9px;margin:clamp(24px,4vw,40px) 0 18px}
-.project h1{margin:0;font-weight:800;font-size:clamp(38px,8.4vw,116px);line-height:.98;letter-spacing:-.04em;max-width:11em}
-.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:20px 28px;margin-top:clamp(32px,5vw,56px);padding-top:20px;border-top:1px solid var(--line);align-items:start}
-.meta dt{font-size:11.5px;color:var(--muted);margin:0 0 2px}
+/* top: back link + big title */
+.head{padding:clamp(14px,2vw,24px) 0 clamp(28px,4vw,48px)}   /* the space above the Back link is half the space under the title */
+.project h1{margin:32px 0 0 -.055em;font-weight:800;font-size:clamp(46px,9.45vw,132px);line-height:.92;letter-spacing:-.04em}   /* same weight and spacing as OLLY RAVILIOUS on the home page (but in sentence case), in a smaller size (the exact size is fine-tuned in project.js) */
+
+/* big picture with the project details beside it */
+.hero{padding-bottom:clamp(52px,6.8vw,72px)}   /* the space under the header block matches the space at the top of the sections below */
+.hero-in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px;align-items:stretch}   /* HEADER GRID: 6 equal columns with a 32px gutter. The picture takes 4 columns and the details take 2 (set in the wide-screen block further down) */
+.project .hero .slot{border-radius:2px;aspect-ratio:16/9}   /* the hero picture is the one exception to the 16:10 rule: it is 16:9 */
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:12px}   /* the caption sits at the bottom, with at least this much space above it */
+.meta{margin:0;display:flex;flex-direction:column;gap:12px}
+.meta div{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.meta div:first-child{padding-top:0}   /* no line above "Role", and its text starts at the very top of the picture */
+@supports (text-box-trim:trim-start){.meta div:first-child dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}}   /* where the browser can, the empty space above the first line of text is cut off so the top of the letters lines up exactly with the top of the picture */
+.meta div:last-child{border-bottom:0}
+.meta dt{font-size:14px;color:var(--muted);margin:0 0 2px}   /* the two lines in a row sit as close as a card's heading and copy */
 .meta dd{margin:0;font-size:14px;font-weight:600}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;background:var(--box);border:1px solid var(--line);border-radius:6px;padding:9px 14px;text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:var(--ink)}
+.project .hero .slot{align-self:start}   /* the picture keeps its 16:9 shape even if the sidebar is taller */
+.ovw dd p{margin:0 0 10px}.ovw dd p:last-child{margin:0}   /* a blank line between paragraphs (type | in the text to start a new paragraph) */
+.meta .ovw dd{font-weight:400;font-size:14px;line-height:1.5;color:var(--muted)}   /* the Overview text uses the same style as paragraph copy everywhere else on the site */
+.hcap{margin:0;font-size:11px;line-height:1.35;color:var(--muted);position:relative;padding-top:0}
+.hcap:before{content:"";display:inline-block;width:16px;height:1px;background:var(--accent);vertical-align:baseline;margin-right:4px}   /* the pink line sits on the baseline, level with the bottom of the first line of text */
 
-.project .slot{position:relative;overflow:hidden;background:conic-gradient(var(--check) 25%,transparent 0 50%,var(--check) 0 75%,transparent 0) 0 0/28px 28px;border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:12px;color:var(--muted);aspect-ratio:16/9}
+.project{--img:16/10}   /* the standard picture shape on project pages: 16:10. To change one picture, give its box its own aspect-ratio (see .media.tall) */
+.project .slot{aspect-ratio:var(--img);position:relative;overflow:hidden;background:conic-gradient(var(--check) 25%,transparent 0 50%,var(--check) 0 75%,transparent 0) 0 0/28px 28px;border-radius:2px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:12px;color:var(--muted)}
 .project .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.slot.sq{aspect-ratio:4/3}
-.lead{margin:0 0 20px;font-size:clamp(22px,2.6vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
-.lead.sm{font-size:clamp(18px,1.9vw,22px);font-weight:600;line-height:1.3}
-.body p{margin:0 0 14px;font-size:14px;color:var(--muted);max-width:36em}
-.body .slot{margin-top:28px}
-.project .cap{display:block;margin:12px 0 0;padding:0;font-size:12.5px;font-weight:400;color:var(--muted);max-width:44em}
-.imgs{display:grid;gap:8px}
-.imgs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.imgs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px}
-.project .card{background:var(--box);border-radius:3px;overflow:hidden}
+
+/* text + picture rows */
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:32px;row-gap:24px;align-items:start}   /* TEXT + PICTURE GRID: 5 equal columns with a 32px gutter. The text takes 2 columns and the picture (or carousel) takes 3 (set in the wide-screen block further down) */
+.row.one{grid-template-columns:minmax(0,726px)}
+.txt h2{margin:0 0 6px}
+.txt p{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.media .slot{}
+.media.tall .slot{aspect-ratio:619/526}
+
+/* picture cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;align-items:stretch}   /* cards in the same row are always the same height */
+.project .card{background:var(--box);border-radius:2px;overflow:hidden}
 .card .slot,.next .slot{border-radius:0}
-.card h3{margin:0;padding:16px 16px 4px;font-size:16px;font-weight:600}
-.card p{margin:0;padding:0 16px 18px;font-size:14px;color:var(--muted)}
-.card:last-child:nth-child(odd){grid-column:1/-1}.card:last-child:nth-child(odd) .slot{aspect-ratio:21/9}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
-.trio div{background:var(--box);border-radius:3px;padding:24px;min-height:180px}
-.trio h3{margin:0 0 12px;font-size:13px;font-weight:700}
-.trio p{margin:0;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.01em}
-.trio .todo{background:transparent;border:1px dashed var(--line)}
-.trio .todo p{color:var(--muted);font-size:14px;font-weight:400}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:28px}
-.gal figure{margin:0}
-.gal .slot{aspect-ratio:4/5}
-.gal.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.c2 .slot{aspect-ratio:16/10}
-.gal figcaption{margin-top:10px;font-size:12.5px;color:var(--muted)}
-.close{font-size:clamp(26px,4.4vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0;max-width:14em}
-.next{display:block;background:var(--box);border-radius:3px;overflow:hidden;text-decoration:none;margin-top:28px;transition:transform .25s}
+.ct{padding:16px}
+.card h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.card p{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
+
+/* other projects */
+.next{display:block;background:var(--box);border-radius:2px;overflow:hidden;text-decoration:none;transition:transform .25s}
 .next:hover{transform:translateY(-2px)}
-.next .row{display:flex;justify-content:space-between;align-items:center;padding:16px;font-size:16px;font-weight:600;gap:12px}
-.next .row span{font-size:10.5px;font-weight:500;color:var(--muted);background:var(--pill);border-radius:4px;padding:3px 8px}
-.project .end{padding:clamp(48px,7vw,80px) 0 32px}
-.project .end h2{font-size:clamp(44px,9vw,120px)}
-.project .info{margin-top:clamp(40px,6vw,72px)}
+.nt{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:14px 16px 16px;font-size:16px;font-weight:600;line-height:1.25}   /* the card title with its category labels underneath, in the same badge style as the home page work cards */
+.nt .tags{display:flex;flex-wrap:wrap;gap:6px}
+.nt .tt i{font-style:normal;display:inline-block}   /* a title like "Virgin Money: Brighter Future Zone" breaks after the colon when it doesn't fit on one line */
+.nt .tags span{font-size:10.5px;font-weight:500;color:var(--muted);background:var(--pill);border-radius:4px;padding:3px 8px;white-space:nowrap}
 .notfound{padding:clamp(64px,10vw,120px) 0}
 
-@media (max-width:820px){.trio,.gal,.gal.c2,.two,.cards{grid-template-columns:1fr}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{grid-column:1/-1}}
+@media (max-width:820px){
+.hero-in,.row,.row.one{grid-template-columns:1fr;gap:24px}
+.cards{grid-template-columns:1fr}
+.side{display:contents}   /* on small screens the sidebar's pieces become separate rows, so the caption can sit right under the picture */
+.hero .slot{order:1}.hcap{order:2;margin-top:-16px}.meta{order:3}
+.cards{margin-top:24px}   /* the gap between a section's text and its cards is 24px, the same as on the home page */
+.txt p:last-child{margin-bottom:0}   /* when the text sits above the picture, the last paragraph has no extra space under it, so the gap to the picture is exactly the 24px row gap (the same as the heading-to-cards gap on the home page) */
+
+}
+@media (max-width:760px){.txt h2{margin-bottom:4px}.back{display:none}.head{padding:32px 0 24px}.project h1{margin-top:0}.project .sec{padding:32px 0}.hero{padding-bottom:17px}#next{padding-bottom:27px}}   /* PHONES: the space above and below every section is 32px (the same as on the home page). The Back link is hidden on phones, so the title takes its place with the same 32px above it, and the picture sits 24px below the title. The header block and the "More projects" section end with text, which has a little space of its own below the letters, so they get a smaller number to look the same. */
+/* on larger screens, when the details column is taller than the picture, the caption moves under the picture (the page works this out in project.js) */
+@media (min-width:821px){
+.hero-in>.slot{grid-column:1 / 5}   /* header: picture = columns 1-4 of 6 */
+.hero-in>.side{grid-column:5 / -1}   /* header: details = columns 5-6 of 6 */
+.row:not(.one)>:first-child{grid-column:1 / 3}   /* text blocks: text = columns 1-2 of 5 */
+.row:not(.one)>:last-child{grid-column:3 / -1}   /* text blocks: picture / carousel = columns 3-5 of 5 */
+.hero-in.capbelow{grid-template-rows:auto 1fr}
+.hero-in.capbelow .side{display:contents}
+.hero-in.capbelow .slot{grid-column:1 / 5;grid-row:1}
+.hero-in.capbelow .hcap{grid-column:1 / 5;grid-row:2;margin-top:-16px;align-self:start}
+.hero-in.capbelow .meta{grid-column:5 / -1;grid-row:1 / span 2;align-self:start}
+}
+
+/* OTHER PROJECTS carousel: the same loop-forever carousel as the testimonials on the home page (centre card full strength, the rest fading out, dots underneath, drag/swipe, moves on by itself every 8 seconds) */
+#next{--pad:var(--m)}
+#next .row>:last-child{container-type:inline-size;--cw:min(max(370px,42cqw),60cqw);--x:calc((100cqw - var(--cw)) / 2);--xl:calc(var(--x) + var(--pad));--ew:calc((var(--cw) + 12px) * .7);--e:min(calc(var(--x) + var(--pad) * .5),var(--ew))}   /* the fade is gone by the time it is half way into the page margin (so it never runs right to the edge of the page) */   /* the carousel reaches into the page margin by the same amount on both sides (--xl is where the centre card starts inside it), so what you see is centred on the middle card */
+.rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--xl);scrollbar-width:none;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--m));padding-left:var(--xl);-webkit-mask-image:linear-gradient(to right,transparent calc(var(--xl) - var(--e)),rgba(0,0,0,var(--a4)) calc(var(--xl) - var(--e) * .93),rgba(0,0,0,var(--a3)) calc(var(--xl) - var(--e) * .85),rgba(0,0,0,var(--a2)) calc(var(--xl) - var(--e) * .7),rgba(0,0,0,var(--a1)) calc(var(--xl) - var(--e) * .35),#000 var(--xl),#000 calc(var(--xl) + var(--cw)),rgba(0,0,0,var(--a1)) calc(var(--xl) + var(--cw) + var(--e) * .35),rgba(0,0,0,var(--a2)) calc(var(--xl) + var(--cw) + var(--e) * .7),rgba(0,0,0,var(--a3)) calc(var(--xl) + var(--cw) + var(--e) * .85),rgba(0,0,0,var(--a4)) calc(var(--xl) + var(--cw) + var(--e) * .93),transparent calc(var(--xl) + var(--cw) + var(--e)));mask-image:linear-gradient(to right,transparent calc(var(--xl) - var(--e)),rgba(0,0,0,var(--a4)) calc(var(--xl) - var(--e) * .93),rgba(0,0,0,var(--a3)) calc(var(--xl) - var(--e) * .85),rgba(0,0,0,var(--a2)) calc(var(--xl) - var(--e) * .7),rgba(0,0,0,var(--a1)) calc(var(--xl) - var(--e) * .35),#000 var(--xl),#000 calc(var(--xl) + var(--cw)),rgba(0,0,0,var(--a1)) calc(var(--xl) + var(--cw) + var(--e) * .35),rgba(0,0,0,var(--a2)) calc(var(--xl) + var(--cw) + var(--e) * .7),rgba(0,0,0,var(--a3)) calc(var(--xl) + var(--cw) + var(--e) * .85),rgba(0,0,0,var(--a4)) calc(var(--xl) + var(--cw) + var(--e) * .93),transparent calc(var(--xl) + var(--cw) + var(--e)))}   /* the side cards fade out quickly and are completely gone by the outer edge of the neighbouring card, so nothing shows beyond it */
+.rail:after{content:"";flex:0 0 max(0px,calc(100cqw + var(--pad) - var(--x) - var(--cw) - 12px))}   /* a little spare room at the end so the last card can line up too */
+.rail::-webkit-scrollbar{display:none}
+.rail{cursor:grab}.rail.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.dots{display:flex;justify-content:center;margin:16px 0 0 var(--x);width:var(--cw)}   /* sits centred under the middle card */
+.dots div{display:inline-flex;gap:8px;padding:4px 0}   /* no pill behind the dots any more, just the dots */
+.dots button{all:unset;cursor:pointer;box-sizing:border-box;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.25;transition:transform .5s cubic-bezier(.34,1.9,.5,1),opacity .3s ease}   /* resting dots: solid pink at 25% */
+.dots button[aria-current="true"]{opacity:1;transform:scale(1.125)}   /* the current one: solid, a little larger; it grows and shrinks with a bouncy spring (the curve overshoots) */
+.dots button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rail{--a1:.3;--a2:.08;--a3:.04;--a4:.015;--dim:.5}   /* how strongly the side cards fade at the edges (--a1, --a2) and how dim they are (--dim) on a wide screen */
+@media (max-width:1200px){.rail{--a1:.52;--a2:.3;--a3:.15;--a4:.06;--dim:.4}#next .row>:last-child{--ew:calc(var(--cw) + 12px)}}   /* wide screens: the fade finishes within 70% of the side card, so it isn't drawn out. Smaller screens: a lower starting level and a gentler dimming, so the same fade doesn't look like a sudden drop */   /* on smaller screens there's less room for the side cards, so they fade and dim more gently and stay visible */
+.rail .next{flex:0 0 var(--cw);scroll-snap-align:start;opacity:calc(1 - var(--dim) * var(--d,0))}
+.rail .next:hover{transform:none}
+@supports not (text-box-trim:trim-start){@media (min-width:821px){#next .row>:last-child{margin-top:calc(clamp(22px,2.4vw,28px)*.24)}}}
+
+/* hover zoom + cursor parallax on every picture: the same effect as the thumbnails on the home page */
+.project .slot img{transform:scale(1) translate(0,0);transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
+.card:hover .slot img,.next:hover .slot img,.media:hover .slot img,.hero .slot:hover img{transform:scale(1.04) translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px))}
+@media (prefers-reduced-motion:reduce){.project .slot img{transition:none}.card:hover .slot img,.next:hover .slot img,.media:hover .slot img,.hero .slot:hover img{transform:none}}
+
+/* the category labels sit over the top left corner of the hero picture */
+.htags{position:absolute;top:12px;left:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.htags span{font-size:10.5px;font-weight:500;line-height:1.5;color:var(--muted);background:rgba(245,245,245,.85);border-radius:4px;padding:3px 8px;white-space:nowrap}
+:root[data-theme="dark"] .htags span{background:rgba(20,35,47,.85);color:rgba(250,250,250,.82)}   /* in dark mode the badges get a solid background (the normal see-through one vanishes on a photo) and brighter text */
+
+/* the empty space the font leaves above the capital letters of a section heading is trimmed off, as on the home page, so the space above a heading is exactly the section padding */
+.project .sec h2{line-height:1.2;padding-bottom:.175em}   /* tighter lines when a heading wraps; the extra padding underneath keeps the gap to the text below exactly as it was */
+@supports (text-box-trim:trim-start){.project .sec h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}}

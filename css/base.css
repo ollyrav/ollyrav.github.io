@@ -7,7 +7,9 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavio
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.w{margin:0 auto;padding:0 clamp(20px,4.5vw,56px)}
+:root{--m:clamp(20px,6vw,64px)}   /* the page's side margin: 6% of the screen width, never less than 20px or more than 64px */
+@media (max-width:760px){:root{--m:16px}}   /* on small screens the page's side margin is a fixed 16px */
+.w{margin:0 auto;padding:0 var(--m)}
 h2{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 
@@ -15,7 +17,7 @@ h2{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .w{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:24px}
-.brand b{font-weight:800;font-size:15px;letter-spacing:.005em;text-transform:uppercase}
+.brand b{font-weight:800;font-size:17px;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
 .brand a{text-decoration:none}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:12px}
 .avail:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -53,16 +55,34 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 .end .glow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:lighten}
 .end .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .end h2{font-weight:800;text-transform:uppercase;font-size:clamp(52px,12.4vw,172px);line-height:.92;letter-spacing:-.04em}
-.go{font-size:22px;text-decoration:none;display:inline-flex;gap:8px;white-space:nowrap}
-.go i{font-style:normal;color:var(--accent)}
 /* button links ("Contact me", "Get in touch", back links): the underline draws in from the left on hover and slides away to the right when you leave */
-.more span,.go span,.back span{padding-bottom:3px;margin-bottom:-3px;background:linear-gradient(currentColor,currentColor) right bottom/0 1px no-repeat;transition:background-size .55s cubic-bezier(.22,1,.36,1)}   /* the padding gives the line a little breathing room under the text; the matching negative margin keeps everything else where it was */
-.more:hover span,.go:hover span,.back:hover span{background-size:100% 1px;background-position:left bottom}
+.more span,.back span{padding-bottom:3px;margin-bottom:-3px;background:linear-gradient(currentColor,currentColor) right bottom/0 1px no-repeat;transition:background-size .55s cubic-bezier(.22,1,.36,1)}   /* the padding gives the line a little breathing room under the text; the matching negative margin keeps everything else where it was */
+.more:hover span,.back:hover span{background-size:100% 1px;background-position:left bottom}
 /* the same underline for the footer social links and the email address under the heading */
 .info a,.mail a{text-decoration:none;padding-bottom:3px;background:linear-gradient(currentColor,currentColor) right bottom/0 1px no-repeat;transition:background-size .55s cubic-bezier(.22,1,.36,1)}
 .info a:hover,.mail a:hover{background-size:100% 1px;background-position:left bottom}
 .info{margin-top:clamp(48px,7vw,88px);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;opacity:.85}
 .info a{margin-right:18px}
+.info,.mail{font-weight:500}
+.info>span:last-child{opacity:calc(.25 / .85)}   /* the copyright line: 25% opacity overall (the whole footer line is already at 85%, so this brings it down to 25% of full strength) */
+.info .dt{font-style:normal;margin:0 9px}   /* the dots between name, location and email: more room either side */
+.info .mail{display:inline-flex;align-items:center;gap:4px}.info .mail a{margin-right:0}   /* the footer email works like the one in the header: a link plus a pink copy icon */
+.info .mail button{all:unset;cursor:pointer;display:inline-flex;color:var(--accent)}.info .mail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}   /* same weight as the nav bar links */
 
-@media (max-width:760px){.avail{display:none}.end .row{flex-direction:column;align-items:flex-start}}
+@media (min-width:761px){.end .row{align-items:flex-start}}
+@supports (text-box-trim:trim-start){@media (min-width:761px){.end h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}}}   /* in browsers that can do it, both pieces of text have the empty space above their capital letters cut off, so the tops line up exactly instead of by estimate */   /* "Get in touch" sits at the top right, its text lined up with the top of the big heading letters (the negative margin cancels the empty space above the small text) */
+@media (max-width:760px){.bar ul{font-size:14px}.bar ul li:last-child{display:none}.bar .w{height:52px}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 52px)}.brand b{line-height:calc(.92em + 2px)}.avail{display:none}.end .row{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* small screens: a rough starting size for the footer heading until the script fits it exactly to the page width */
+@media (max-width:760px){.end h2{font-size:19vw}}
+/* small screens: name, location and email share one full-width line: name on the left edge, email on the right edge, and the location and the two dots in between, with every gap along the line exactly equal. If the screen is too narrow for 14px text, the footer's small print shrinks just enough for that line to fit (the social links and copyright line follow, so it all matches) */
+@media (max-width:760px){.info{font-size:min(14px,calc((100vw - 82px) / 22.5))}.info>span:first-child{display:flex;justify-content:space-between;align-items:center;width:100%;white-space:nowrap}.info>span:first-child .dt{margin:0}.info .mail{font-size:inherit}}
+/* small screens: the gap under "Let's connect" matches the gap above it (36px). Where the browser can do it, the empty space above and below the heading's capital letters is cut off, so both gaps are measured from the letters themselves. */
+@media (max-width:760px){.end{padding-top:32px}.end{padding-bottom:32px}footer.end .info{margin-top:36px}}
+@supports (text-box-trim:trim-start){@media (max-width:760px){.end h2{text-box-trim:trim-both;text-box-edge:cap alphabetic}}}
+/* small screens: the three social links share the full width of the line: the first on the left edge, the second exactly in the middle, the third on the right edge */
+@media (max-width:760px){.info>span:nth-child(2){display:grid;grid-template-columns:1fr auto 1fr;width:100%}.info>span:nth-child(2) a{margin-right:0}.info>span:nth-child(2) a:nth-child(1){justify-self:start}.info>span:nth-child(2) a:nth-child(2){justify-self:center}.info>span:nth-child(2) a:nth-child(3){justify-self:end}}
+/* small screens: a little more room between the social links line and the copyright line (16px before, 28px now) */
+@media (max-width:760px){.info>span:last-child{margin-top:12px}}
+/* paragraphs and quotes: where the browser supports it, it also balances the line breaks itself so the last line is never a single word */
+p,q,.who span{text-wrap:pretty}

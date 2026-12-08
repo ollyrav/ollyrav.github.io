@@ -15,8 +15,7 @@ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').
 }
 
 /* copy-email button */
-var copy=document.getElementById('copy');
-if(copy){copy.addEventListener('click',function(){try{navigator.clipboard.writeText('olly.rav@gmail.com')}catch(e){}})}
+[].forEach.call(document.querySelectorAll('#copy,[data-copy]'),function(copy){copy.addEventListener('click',function(){try{navigator.clipboard.writeText('olly.rav@gmail.com')}catch(e){}})});
 
 /* hover reveal: a solid, hard-edged circle follows the cursor and reveals a slowly moving, lava-lamp style gradient underneath.
    It's used in two places: over the footer, and over the big "Olly Ravilious" heading on the home page (where the gradient shows inside the letters).
@@ -210,3 +209,26 @@ var endEl=document.querySelector('.end');if(endEl)reveal(endEl,false);
 var nameEl=document.querySelector('body.home .hero h1');if(nameEl)reveal(nameEl,true);
 }
 })();
+
+(function(){
+/* small screens: "Let's connect" in the footer is always exactly the same size as the big OLLY RAVILIOUS name. That name is scaled so "RAVILIOUS" spans the page width, so on the home page the footer reads its rendered size and copies it; on pages without that name (the project pages) the name's size is worked out by measuring "RAVILIOUS" the same way. Larger screens size the word CONNECT to fill 4 of the 6 grid columns. */
+var endH=document.querySelector('.end h2'),small=matchMedia('(max-width:760px)');
+function fitEnd(){if(!endH)return;if(!small.matches){var av=endH.parentNode.clientWidth,tg=4*((av-160)/6)+96;   /* larger screens: the word CONNECT (the wider line) is sized to fill exactly 4 of the 6 grid columns (4 columns + the three 32px gutters between them) */
+if(av>0){var c0=getComputedStyle(endH),t0=document.createElement('span');t0.textContent='Connect';t0.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:800;font-size:100px;letter-spacing:-.04em;text-transform:uppercase;font-family:'+c0.fontFamily;document.body.appendChild(t0);var w0=t0.getBoundingClientRect().width;document.body.removeChild(t0);endH.style.fontSize=w0>0?(100*tg/w0).toFixed(2)+'px':''}else endH.style.fontSize='';return}
+var nm=document.querySelector('.hero h1'),fs=0;
+if(nm)fs=parseFloat(getComputedStyle(nm).fontSize);
+else{var avail=endH.parentNode.clientWidth,t=document.createElement('span'),cs=getComputedStyle(endH);
+t.textContent='Ravilious';t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-weight:800;font-size:100px;letter-spacing:-.04em;text-transform:uppercase;font-family:'+cs.fontFamily;
+document.body.appendChild(t);var w=Math.round(t.getBoundingClientRect().width);document.body.removeChild(t);if(w>0&&avail>0)fs=100*avail/w*.995}   /* the width is rounded to a whole pixel, exactly like the big name on the home page, so the two always come out identical */
+if(fs>0)endH.style.fontSize=fs.toFixed(2)+'px'}
+if(endH){fitEnd();window.addEventListener('resize',fitEnd);window.addEventListener('load',fitEnd);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitEnd);if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',fitEnd)}   /* also re-fits whenever a font finishes loading, so the size can never be worked out with a stand-in font */
+})();
+
+(function(){
+/* no lonely last words: in every paragraph and quote (not the job titles under the testimonials, which only ever wrap after a comma), the last two words are joined with a non-breaking space, so a line can never end with a single word on its own */
+function noOrphan(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;
+while((n=w.nextNode()))if(n.nodeValue.trim())last=n;
+if(!last)return;var full=last.nodeValue,v=full.replace(/\s+$/,''),i=v.lastIndexOf(' ');
+if(i>0&&v.slice(0,i).trim())last.nodeValue=v.slice(0,i)+' '+v.slice(i+1)+full.slice(v.length)}
+function run(){[].forEach.call(document.querySelectorAll('p,q'),noOrphan)}
+run();window.addEventListener('load',run)})();
