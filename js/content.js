@@ -6,7 +6,7 @@
 
 /* ---------- PROJECTS ----------
    One object per project. Each project page is projects/<slug>.html, and every page is built from the SAME template.
-   head   = the project header block (title, picture, Role / Client / Category / Year, caption)
+   head   = the project header block (title, picture, Role / Client / Sector / Year (the Sector line is the `category` entry), caption)
    blocks = the content blocks, shown in order. Three kinds:
      {type:"text",  title, text}                          one column of text (e.g. the overview)
      {type:"split", title, text, src?, tall?}             text on the left, one large image on the right
@@ -26,11 +26,11 @@ var PROJECTS=[
  {type:"grid",title:"Jet2 Holidays",sub:L3,items:[{t:"Interactive Video Wrap",d:L2},{t:"Pannable Billboard",d:L2}]},
  {type:"split",title:"Wella Nice‘N Easy",text:L1}
  ]},
-{slug:"virgin-money",order:20,visible:true,title:"Virgin Money: Brighter Future Zone",tag:"Website UI",cardTag:["Web design","UI design"],thumb:"images/vm-brighter-future-zone.webp",
- head:{src:"images/vm-brighter-future-zone.webp",role:"Digital Product Designer · Life Moments",client:"Virgin Money",category:"Financial services",year:"2022",caption:"Main dashboard where users can find links to all of the tools and content within the site, and the digital coach, Brightly, to direct them into their next task"},
+{slug:"virgin-money",order:20,visible:true,title:"Virgin Money: Brighter Future Zone",tag:"Website UI",cardTag:["Web design","UI design"],thumb:"images/vm-thumbnail.webp",
+ head:{src:"images/vm-hero.webp",role:"Digital Product Designer · Life Moments",client:"Virgin Money",category:"Financial services",year:"2022",caption:"Main dashboard where users can find links to all of the tools and content within the site, and the digital coach, Brightly, to direct them into their next task"},
  blocks:[
  {type:"text",title:"Overview",text:"Brighter Future Zone is a digital investment readiness coach offering targeted guidance for first-time investors, through personalised content, quizzes, tools and next best actions. Designed to support customers to better understand investing and improve their financial capability.|The Brighter Future Zone web app was developed for Virgin Money by Life Moments. As part of the design team on the project I was responsible for UX from early concept stage through to developer hand-off."},
- {type:"split",title:"Digital Coach ‘Brightly’",text:L1},
+ {type:"split",title:"Digital Coach ‘Brightly’",text:L1,src:"images/vm-digital-coach.webp"},
  {type:"grid",title:"Coaching tools",sub:L3,items:[
   {t:"Financial health check",d:"A simple quiz designed to assess the user’s current financial situation and provide a set of actions for them to address before they should consider investing, with links providing guidance on how to do this."},
   {t:"Inflation poll",d:L2},{t:"Investor quiz",d:L2},{t:"Brighter future goals",d:L2}]},
@@ -44,8 +44,8 @@ var PROJECTS=[
  {type:"grid",title:"App + website UI",sub:L3,items:[{t:"Personalised content carousel",d:L2},{t:"App onboarding tour",d:L2}]},
  {type:"split",title:"The road to home ownership",text:L1},
  {type:"grid",title:"Digital marketing",sub:L3,items:[{t:"Instagram grid content",d:L2},{t:"Email newsletter",d:L2}]},
- {type:"grid",title:"Printed media",sub:L3,items:[{t:"Flyers",d:L2},{t:"Roller banners",d:L2}]},
- {type:"split",title:"London Home Show",text:L1}
+ {type:"grid",title:"Printed media",sub:L3,items:[{t:"Flyers",d:L2},{t:"Roller banners",d:L2,src:"images/fhc-roller-banners.webp"}]},
+ {type:"split",title:"London Home Show",text:L1,src:"images/fhc-london-home-show.webp"}
  ]},
 {slug:"ollyrav-design",order:40,visible:false,title:"ollyravdesign",tag:"Branding",cardTag:["Brand design","Web design"],thumb:"images/ollyrav-design.webp",
  head:{src:"images/ollyrav-design.webp",role:"",client:"",category:"",year:"",caption:""},blocks:[]}
@@ -63,6 +63,6 @@ var ROLES=[
 /* ---------- TESTIMONIALS ---------- */
 var QUOTES=[
 {order:10,visible:true,text:"Olly is an <b>exceptional collaborator</b>, consistently willing to work closely with cross-functional teams to achieve project goals.",name:"Ben Leonard",role:"CEO, Life Moments"},
-{order:20,visible:true,text:"People often talk about <b>attention to detail</b>, but Olly takes it to another level, and that pride in his work shows in everything he delivers.",name:"Gwen Glynn",role:"Creative Director, Ozone"},
+{order:20,visible:true,text:"People often talk about <b>attention to detail</b>, but Olly takes it to another level. That pride in his work shows in everything he delivers.",name:"Gwen Glynn",role:"Creative Director, Ozone"},
 {order:30,visible:true,text:"Olly made an immediate impact, not only with his <b>excellent attitude</b> and application, but also his capabilities as a designer.",name:"Nick Lendon",role:"Industrial Design Lead, Mormedi"}
 ];

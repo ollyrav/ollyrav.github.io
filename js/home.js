@@ -36,8 +36,10 @@ function st(ts){var dt=t0?Math.min(.05,(ts-t0)/1000):.016;t0=ts;v+=(170*(0-x)-19
 wsp=requestAnimationFrame(st)}
 /* the automatic slide: it runs to the end and carries on a little way past it (10px), then the cards spring back with the same soft bounce as after a drag */
 function wslide(){wgo(wmax(),750,10)}
-/* after 4 seconds it slides across to the end stop, once. It waits while the mouse is over the row, while the tab is hidden or the row is off screen, and gives up for good as soon as you drag, swipe or scroll it yourself. */
-function wsched(){clearTimeout(wauto);if(wuser||wreduce||wmax()<2)return;wauto=setTimeout(wtick,4000)}
+/* once the row has been on screen for 4 seconds it slides across to the end stop, once (the countdown does not start until the row is in view). It waits while the mouse is over the row, while the tab is hidden or the row is off screen, and gives up for good as soon as you drag, swipe or scroll it yourself. */
+var wvis=!('IntersectionObserver' in window);   /* is the row on screen? the 4 second countdown only runs while it is, and starts fresh each time the row scrolls into view */
+function wsched(){clearTimeout(wauto);if(wuser||wreduce||!wvis||wmax()<2)return;wauto=setTimeout(wtick,4000)}
+if(!wvis)new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on===wvis)return;wvis=on;if(on)wsched();else clearTimeout(wauto)},{threshold:.35}).observe(wr);
 function wtick(){if(wuser)return;var r=wr.getBoundingClientRect();if(whov||wdrag||wgl||document.hidden||r.bottom<0||r.top>innerHeight){wsched();return}
 if(wr.scrollLeft>=wmax()-2)return;wslide()}
 function wtake(){wuser=true;clearTimeout(wauto)}

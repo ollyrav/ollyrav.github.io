@@ -15,7 +15,7 @@ document.getElementById('title').innerHTML=P.title.replace(': ',':<br>');
 function img(src,alt,cls){return '<div class="slot'+(cls?' '+cls:'')+'">'+(src?'<img src="'+B+src+'" alt="'+(alt||'')+'">':'')+'</div>'}
 
 /* 1. project header block: big picture + details */
-var H=P.head,rows=[['Role',H.role],['Category',H.category],['Year',H.year]];
+var H=P.head,rows=[['Role',H.role],['Sector',H.category],['Year',H.year]];
 /* the Overview text (the first text block) lives in the header sidebar, under Year */
 var blocks=P.blocks.slice(),ovb=null;if(blocks[0]&&blocks[0].type==='text')ovb=blocks.shift();
 var out='<section class="hero"><div class="w"><div class="hero-in">'+img(H.src,P.title,'herop').replace(/<\/div>$/,'<div class="htags">'+[].concat(P.cardTag||P.tag||[]).map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>')+
@@ -56,7 +56,7 @@ h.style.fontSize=fs.toFixed(2)+'px';
 for(var i=0;i<40&&h.getBoundingClientRect().height>fs*.92*2.05;i++){fs*=.96;h.style.fontSize=fs.toFixed(2)+'px'}}
 fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 
-/* if the header details column (Role, Category, Year, Overview + caption) would end up taller than the hero picture, the caption moves under the picture instead, left aligned */
+/* if the header details column (Role, Sector, Year, Overview + caption) would end up taller than the hero picture, the caption moves under the picture instead, left aligned */
 (function(){
 var box=document.querySelector('.hero-in');if(!box)return;
 var pic=box.querySelector('.slot'),meta=box.querySelector('.meta'),cap=box.querySelector('.hcap');if(!pic||!meta||!cap)return;
